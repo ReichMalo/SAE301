@@ -1,11 +1,66 @@
-<article class="overflow-hidden rounded-lg bg-white p-6 shadow-md transition hover:shadow-lg">
-  <span class="mb-2 block text-sm font-medium text-gray-500">ID: {{id}}</span>
-  <h3 class="mb-4 text-xl font-bold text-gray-900">{{name}}</h3>
-  <a href="/products/{{id}}/{{name}}" data-link>Voir le détail</a>
-  <button 
-    data-buy="{{id}}" 
-    class="w-full rounded-lg bg-green-600 px-4 py-2 text-white transition hover:bg-green-700"
+<article
+  class="grid grid-rows-[1fr_auto] overflow-hidden bg-[#181818]"
+  style="width: 18.5rem; height: 28.4375rem"
+>
+  <!-- Top Section - Image Area -->
+  <div class="relative flex items-center justify-center bg-[#181818]">
+    <!-- Product Image (rotated) - Background -->
+    <figure
+      class="absolute top-1/2 left-1/2 z-0 flex items-center justify-center"
+      style="
+        width: 220px;
+        height: 220px;
+        transform: translate(-50%, -50%) rotate(11.825deg);
+      "
+    >
+      <img src="{{image}}" alt="{{name}}" class="h-full w-full object-cover" />
+    </figure>
+
+    <!-- Product Badge -->
+    <div class="absolute top-[10px] left-[10px] z-20">
+      <span
+        class="flex h-[37px] w-[74px] items-center justify-center rounded-[5px] border-2 border-[#44d62c] bg-[#333333] font-['Bebas'] text-[21px] leading-[0.758] font-normal tracking-[3.99px] text-[#44d62c]"
+      >
+        new
+      </span>
+    </div>
+
+    <!-- Product Title -->
+    <h2
+      class="absolute bottom-4 z-20 text-center font-['Bebas'] text-[32px] leading-[0.758] font-normal tracking-[2px] text-[#e8e8e8]"
+      style="width: 85%"
+    >
+      {{name}}
+    </h2>
+  </div>
+
+  <!-- Bottom Section - Details Panel with green top border -->
+  <footer
+    class="flex flex-col overflow-hidden border-t-4 border-[#44d62c] bg-[#333333] px-[20px] py-[15px]"
   >
-    Acheter
-  </button>
+    <!-- Product Description -->
+    <p
+      class="mb-4 font-['Atkinson_Hyperlegible'] text-[13px] leading-[1.4] tracking-[-0.15px] text-[#919191]"
+    >
+      {{description}}
+    </p>
+
+    <!-- Price and Purchase Row -->
+    <div class="flex w-full items-center justify-between">
+      <!-- Price Amount -->
+      <p
+        class="font-['Bebas'] text-[32px] leading-[0.758] font-normal tracking-[1.8px] text-[#44d62c]"
+      >
+        {{prix}}€
+      </p>
+
+      <!-- Purchase Button -->
+      <button
+        data-buy="{{id}}"
+        class="h-[30px] w-[89px] rounded-[5px] border-2 border-[#44d62c] bg-[#333333] font-['Bebas'] text-[15px] leading-[0.758] font-normal tracking-[2.85px] text-[#44d62c] transition-all duration-200 hover:bg-[#44d62c] hover:text-[#333333]"
+      >
+        acheter
+      </button>
+    </div>
+  </footer>
 </article>

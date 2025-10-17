@@ -222,6 +222,34 @@ class Router {
         this.logout();
       });
     }
+
+      const burgerToggle = document.querySelector(".burger-toggle");
+      const mobileMenu = document.querySelector(".mobile-menu");
+
+      function toggleMenu() {
+        burgerToggle.classList.toggle("menu-open");
+
+        if (mobileMenu.classList.contains("max-h-0")) {
+          mobileMenu.classList.remove("hidden", "max-h-0", "opacity-0");
+          mobileMenu.classList.add("flex", "max-h-96", "opacity-100");
+        } else {
+          mobileMenu.classList.add("hidden", "max-h-0", "opacity-0");
+          mobileMenu.classList.remove("flex", "max-h-96", "opacity-100");
+        }
+      }
+
+      // Only initialize burger toggle if it exists (on mobile)
+      if (burgerToggle) {
+        burgerToggle.addEventListener("click", toggleMenu);
+
+        // Close menu when clicking on a link
+        const menuLinks = mobileMenu.querySelectorAll("a");
+        menuLinks.forEach((link) => {
+          link.addEventListener("click", () => {
+            toggleMenu();
+          });
+        });
+      }
   }
   
   // Se connecter et rediriger vers la page demandée

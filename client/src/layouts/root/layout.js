@@ -27,3 +27,4 @@ export function RootLayout() {
     layout.querySelector('slot[name="footer"]').replaceWith(footer);
     return layout;
 }
+

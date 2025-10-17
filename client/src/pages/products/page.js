@@ -1,5 +1,6 @@
 import { ProductData } from "../../data/product.js";
 import { ProductView } from "../../ui/product/index.js";
+import { HeroView } from "../../ui/hero/index.js";
 import { htmlToFragment } from "../../lib/utils.js";
 import template from "./template.html?raw";
 
@@ -19,7 +20,7 @@ C.handler_clickOnProduct = function(ev){
 }
 
 C.init = async function(){
-    M.products = await ProductData.fetchAll(); 
+    M.products = await ProductData.fetchAll();
     return V.init( M.products );
 }
 
@@ -35,11 +36,15 @@ V.init = function(data){
 V.createPageFragment = function( data ){
    // Créer le fragment depuis le template
    let pageFragment = htmlToFragment(template);
+
+   // Générer le hero
+   let heroDOM = HeroView.dom();
    
    // Générer les produits
    let productsDOM = ProductView.dom(data);
    
    // Remplacer le slot par les produits
+   pageFragment.querySelector('slot[name="hero"]').replaceWith(heroDOM);
    pageFragment.querySelector('slot[name="products"]').replaceWith(productsDOM);
    
    return pageFragment;
@@ -55,3 +60,5 @@ export function ProductsPage(params) {
     console.log("ProductsPage", params);
     return C.init();
 }
+
+
