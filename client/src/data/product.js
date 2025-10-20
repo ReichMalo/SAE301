@@ -70,5 +70,9 @@ ProductData.fetchAll = async function(){
     return data==false ? fakeProducts : data;
 }
 
+ProductData.fetchCategory = async function(categoryName){
+    let data = await getRequest('products?category='+encodeURIComponent(categoryName));
+    return data==false ? fakeProducts : data;
+}
 
 export {ProductData};

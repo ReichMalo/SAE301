@@ -53,6 +53,9 @@ class ProductRepository extends EntityRepository {
             $p = new Product($obj->id);
             $p->setName($obj->name);
             $p->setIdcategory($obj->category);
+            $p->setPrix($obj->prix);
+            $p->setImage($obj->image); 
+            $p->setDescription($obj->description); 
             array_push($res, $p);
         }
        
@@ -74,6 +77,27 @@ class ProductRepository extends EntityRepository {
         }
           
         return false;
+    }
+
+    //findAllByCategory($cat)
+    public function findAllByCategory($cat): array {
+        $requete = $this->cnx->prepare("select * from Product where category=:category");
+        $requete->bindParam(':category', $cat);
+        $requete->execute();
+        $answer = $requete->fetchAll(PDO::FETCH_OBJ);
+
+        $res = [];
+        foreach($answer as $obj){
+            $p = new Product($obj->id);
+            $p->setName($obj->name);
+            $p->setIdcategory($obj->category);
+            $p->setPrix($obj->prix);
+            $p->setImage($obj->image); 
+            $p->setDescription($obj->description); 
+            array_push($res, $p);
+        }
+       
+        return $res;
     }
 
     public function delete($id){

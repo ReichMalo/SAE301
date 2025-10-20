@@ -56,8 +56,7 @@ V.attachEvents = function(pageFragment) {
     return pageFragment;
 }
 
-export function ProductsPage(params) {
-    console.log("ProductsPage", params);
+export function ProductsPage() {
     return C.init();
 }
 
