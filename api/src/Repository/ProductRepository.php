@@ -40,10 +40,24 @@ class ProductRepository extends EntityRepository {
         $p = new Product($answer->id);
         $p->setName($answer->name);
         $p->setIdcategory($answer->category);
+        $p->setPrix($answer->prix);
+        $p->getImage();
+        $p->setDescription($answer->description);
+
+        $requete = $this->cnx->prepare("select * from gallery where product_id=:product_id ORDER BY OrderImage");
+        $requete->bindParam(':product_id', $id);
+        $requete->execute();
+        $answer = $requete->fetch(PDO::FETCH_OBJ);
+
+        while($answer != null){
+            $filename = $answer->url;
+            $p->addImage($filename);
+            $answer = $requete->fetch(PDO::FETCH_OBJ);
+        }
         return $p;
     }
 
-    public function findAll(): array {
+    public function findAll() {
         $requete = $this->cnx->prepare("select * from Product");
         $requete->execute();
         $answer = $requete->fetchAll(PDO::FETCH_OBJ);
@@ -54,8 +68,19 @@ class ProductRepository extends EntityRepository {
             $p->setName($obj->name);
             $p->setIdcategory($obj->category);
             $p->setPrix($obj->prix);
-            $p->setImage($obj->image); 
-            $p->setDescription($obj->description); 
+            $p->setDescription($obj->description);
+            
+            // Récupère les images de la galerie pour ce produit
+            $requeteGallery = $this->cnx->prepare("select * from gallery where product_id=:product_id ORDER BY OrderImage");
+            $requeteGallery->bindParam(':product_id', $obj->id);
+            $requeteGallery->execute();
+            $images = $requeteGallery->fetch(PDO::FETCH_OBJ);
+            
+            while($images != null){
+                $p->addImage($images->url);
+                $images = $requeteGallery->fetch(PDO::FETCH_OBJ);
+            }
+            
             array_push($res, $p);
         }
        
@@ -80,7 +105,7 @@ class ProductRepository extends EntityRepository {
     }
 
     //findAllByCategory($cat)
-    public function findAllByCategory($cat): array {
+    public function findAllByCategory($cat) {
         $requete = $this->cnx->prepare("select * from Product where category=:category");
         $requete->bindParam(':category', $cat);
         $requete->execute();
@@ -92,8 +117,19 @@ class ProductRepository extends EntityRepository {
             $p->setName($obj->name);
             $p->setIdcategory($obj->category);
             $p->setPrix($obj->prix);
-            $p->setImage($obj->image); 
-            $p->setDescription($obj->description); 
+            $p->setDescription($obj->description);
+            
+            // Récupère les images de la galerie pour ce produit
+            $requeteGallery = $this->cnx->prepare("select * from gallery where product_id=:product_id ORDER BY OrderImage");
+            $requeteGallery->bindParam(':product_id', $obj->id);
+            $requeteGallery->execute();
+            $images = $requeteGallery->fetch(PDO::FETCH_OBJ);
+            
+            while($images != null){
+                $p->addImage($images->url);
+                $images = $requeteGallery->fetch(PDO::FETCH_OBJ);
+            }
+            
             array_push($res, $p);
         }
        

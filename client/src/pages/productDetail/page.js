@@ -5,12 +5,8 @@ import template from "./template.html?raw";
 
 
 let M = {
-    products: []
+    product: null
 };
-
-M.getProductById = function(id){
-    return M.products.find(product => product.id == id);
-}
 
 
 let C = {};
@@ -26,13 +22,10 @@ C.init = async function(params) {
     // Récupérer l'ID depuis les paramètres de route
     const productId = params.id;
     
-    // Charger le produit depuis l'API
-    M.products = await ProductData.fetchAll();
+    // Charger le produit spécifique
+    M.product = await ProductData.fetch(productId);
     
-    let p = M.getProductById(productId);
-    console.log("Product loaded:", p);
-    
-    return V.init(p);
+    return V.init(M.product);
 }
 
 
@@ -50,6 +43,7 @@ V.createPageFragment = function(data) {
     
     // Générer le composant detail
     let detailDOM = DetailView.dom(data);
+
     
     // Remplacer le slot par le composant detail
     pageFragment.querySelector('slot[name="detail"]').replaceWith(detailDOM);
@@ -65,6 +59,5 @@ V.attachEvents = function(pageFragment) {
 }
 
 export function ProductDetailPage(params) {
-    console.log("ProductDetailPage", params);
     return C.init(params);
 }

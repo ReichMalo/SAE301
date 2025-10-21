@@ -13,6 +13,23 @@ let M = {
 let C = {};
 
 C.handler_clickOnProduct = function(ev){
+    let cardProduct = ev.target.closest("[data-id]");
+    if (cardProduct !== null){
+        if (ev.target.dataset.buy == undefined){
+
+            let id = cardProduct.dataset.id;
+            let name = cardProduct.dataset.name;
+            
+            const link = document.createElement('a');
+            link.href = `/products/${id}/${name}`;
+            link.setAttribute('data-link', '');
+            link.click();
+        }
+        
+    }
+}
+
+C.handler_clickOnBuy = function(ev){
     if (ev.target.dataset.buy!==undefined){
         let id = ev.target.dataset.buy;
         alert(`Le produit d'identifiant ${id} ? Excellent choix !`);

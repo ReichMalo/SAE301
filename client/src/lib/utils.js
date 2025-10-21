@@ -11,7 +11,21 @@
 let genericRenderer = function(template, data){
     let html = template;
     for(let key in data){
-        html = html.replaceAll(new RegExp("{{"+key+"}}", "g"), data[key]);
+        if(data[key] instanceof Array){
+            for(let item of data[key]){
+                // Vérifier si c'est le placeholder "main"
+                if(html.includes("{{"+key+" main}}")){
+                    html = html.replace(new RegExp("{{"+key+" main"+"}}"), data[key][0]);
+                }
+                else{
+                    html = html.replace(new RegExp("{{"+key+"}}"), item);
+                }
+            }
+        }
+        else{
+            html = html.replaceAll(new RegExp("{{"+key+"}}", "g"), data[key]);
+        }
+       
     }
     return html;
 }

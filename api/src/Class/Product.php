@@ -16,7 +16,7 @@ class Product extends Entity {
     private ?string $name = null; // nom du produit (nullable pour éviter erreur si non initialisé)
     private ?int $idcategory = null; // id de la catégorie du produit (nullable)
     private ?float $prix = null; // prix du produit (nullable)
-    private ?string $image = null; // url de l'image du produit (nullable)
+    private ?array $image = null; // url de l'image du produit (nullable)
     private ?string $description = null; // description du produit (nullable)
 
     public function __construct(int $id){
@@ -125,14 +125,25 @@ class Product extends Entity {
         return $this;
     }
 
-        /**
-     * Set the value of image
+    /**
+     * Get the value of image
+     */ 
+    public function getImage(): ?array
+    {
+        return $this->image;
+    }
+
+    /**
+     * Add an image to the product
      *
      * @return  self
      */ 
-    public function setImage(string $image): self
+    public function addImage(string $image): self
     {
-        $this->image = $image;
+        if ($this->image === null) {
+            $this->image = [];
+        }
+        array_push($this->image, $image);
         return $this;
     }
 

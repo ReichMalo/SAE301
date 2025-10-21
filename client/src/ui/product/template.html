@@ -1,6 +1,8 @@
 <article
   class="grid grid-rows-[1fr_auto] overflow-hidden bg-[#181818]"
   style="width: 18.5rem; height: 28.4375rem"
+  data-id="{{id}}"
+  data-name="{{name}}"
 >
   <!-- Top Section - Image Area -->
   <div class="relative flex items-center justify-center bg-[#181818]">
@@ -13,7 +15,11 @@
         transform: translate(-50%, -50%) rotate(11.825deg);
       "
     >
-      <img src="{{image}}" alt="{{name}}" class="h-full w-full object-cover" />
+      <img
+        src="../../../assets/product/souris/{{image}}"
+        alt="{{name}}"
+        class="h-full w-full object-cover"
+      />
     </figure>
 
     <!-- Product Badge -->
