@@ -26,6 +26,7 @@ export function RootLayout() {
     let layout = htmlToFragment(template);
     let header = HeaderView.dom(categories);
     let footer = FooterView.dom();
+    
     layout.querySelector('slot[name="header"]').replaceWith(header);
     layout.querySelector('slot[name="footer"]').replaceWith(footer);
     

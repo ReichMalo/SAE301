@@ -1,5 +1,8 @@
 import { genericRenderer, htmlToFragment } from "../../lib/utils.js";
 import template from "./template.html?raw";
+import { loginData } from "../../data/login.js";
+
+
 
 // HeaderView est un composant statique
 // on ne fait que charger le template HTML
@@ -49,6 +52,7 @@ let HeaderView = {
     let templateEnd = template; // template est en read only
     templateEnd = templateEnd.replaceAll("{{categoriesD}}", listCategoriesDesktop);
     templateEnd = templateEnd.replaceAll("{{categoriesM}}", listCategoriesMobile);
+    // Par défaut, on met /login (on peut rajouter la vérif après)
     return templateEnd;
   },
 

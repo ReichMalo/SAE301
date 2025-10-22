@@ -1,10 +1,13 @@
 <?php
+session_start();
 
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 require_once "src/Controller/ProductController.php";
 require_once "src/Controller/CategoryController.php";
+require_once "src/Controller/LoginController.php";
+require_once "src/Controller/SignupController.php";
 require_once "src/Class/HttpRequest.php";
 
 
@@ -31,7 +34,10 @@ require_once "src/Class/HttpRequest.php";
  */
 $router = [
     "products" => new ProductController(),
-    "category" => new CategoryController()
+    "category" => new CategoryController(),
+    "login" => new LoginController(),
+    "signup" => new SignupController(),
+    "iamlogged" => new LoginController()
 ];
 
 // objet HttpRequest qui contient toutes les infos utiles sur la requêtes (voir class/HttpRequest.php)
@@ -42,6 +48,8 @@ if ($request->getMethod() == "OPTIONS"){
     http_response_code(200);
     exit();
 }
+
+
 
 // on récupère la ressource ciblée par la requête
 $route = $request->getRessources();
@@ -54,11 +62,10 @@ if ( isset($router[$route]) ){ // si on a un controleur pour cette ressource
         echo $json;
     }
     else{
-        http_response_code(404); // en cas de problème pour produire la réponse, on retourne un 404
+        http_response_code(404);
+         // en cas de problème pour produire la réponse, on retourne un 404
     }
     die();
 }
 http_response_code(404); // si on a pas de controlleur pour traiter la requête -> 404
 die();
-
-?>
