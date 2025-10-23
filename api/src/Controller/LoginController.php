@@ -14,6 +14,14 @@ class LoginController extends EntityController {
     }
 
     protected function processGetRequest(HttpRequest $request) {
+        $logout = $request->getParam("logout");
+
+        if (isset($logout)) {
+            $_SESSION['auth'] = false;
+            unset($_SESSION['user_id']);
+            return "true";
+        }
+
         if (isset($_SESSION['auth']) && $_SESSION['auth'] === true) {
             return "true";
         }
@@ -35,6 +43,7 @@ class LoginController extends EntityController {
         if ($user->verifyPassword($password)) {
             session_regenerate_id(true);
             $_SESSION['auth'] = true;
+            $_SESSION['user_id'] = $user->getId();
             return "true";
         } else {
             return "false";

@@ -8,6 +8,7 @@ require_once "src/Controller/ProductController.php";
 require_once "src/Controller/CategoryController.php";
 require_once "src/Controller/LoginController.php";
 require_once "src/Controller/SignupController.php";
+require_once "src/Controller/UserController.php";
 require_once "src/Class/HttpRequest.php";
 
 
@@ -37,7 +38,9 @@ $router = [
     "category" => new CategoryController(),
     "login" => new LoginController(),
     "signup" => new SignupController(),
-    "iamlogged" => new LoginController()
+    "iamlogged" => new LoginController(),
+    "getinfologgin" => new UserController(),
+    "logout" => new LoginController()
 ];
 
 // objet HttpRequest qui contient toutes les infos utiles sur la requêtes (voir class/HttpRequest.php)

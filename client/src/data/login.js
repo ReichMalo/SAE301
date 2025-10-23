@@ -18,4 +18,14 @@ loginData.IamLogged = async function(){
     return response;
 }
 
+loginData.GetInfoLoggin = async function(){
+    let response = await getRequestLogin('getinfologgin');
+    return response;
+}
+
+loginData.Loggout = async function(){
+    let response = await getRequestLogin('logout?logout=true');
+    return response;
+}
+
 export {loginData};

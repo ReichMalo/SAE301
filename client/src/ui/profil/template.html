@@ -1,0 +1,101 @@
+<section class="flex w-screen items-center justify-center bg-black py-24">
+  <div class="w-full max-w-[500px] px-6">
+    <div class="rounded-[5px] border-2 border-[#44d62c] bg-[#333333] p-8">
+      <!-- Profile Header -->
+      <div class="mb-8 flex flex-col items-center gap-4">
+        <div
+          class="h-[120px] w-[120px] rounded-full border-4 border-[#44d62c] bg-[#181818] flex items-center justify-center overflow-hidden"
+        >
+          <img
+            src="{{avatar}}"
+            alt="Avatar"
+            class="h-full w-full object-cover"
+          />
+        </div>
+        <div class="text-center">
+          <h1
+            class="font-['Bebas'] text-[36px] leading-[0.758] font-normal tracking-[1.8px] text-[#44d62c]"
+          >
+            {{prenom}} {{nom}}
+          </h1>
+          <p class="font-['Atkinson_Hyperlegible'] text-[14px] text-[#919191]">
+            {{email}}
+          </p>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="mb-6 border-t border-[#444]"></div>
+
+      <!-- Personal Information -->
+      <div class="mb-8">
+        <h2
+          class="font-['Bebas'] text-[20px] leading-[0.758] font-normal tracking-[1px] text-[#44d62c] mb-4"
+        >
+          Informations personnelles
+        </h2>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label
+              class="block font-['Atkinson_Hyperlegible'] text-[12px] text-[#919191] mb-1"
+            >
+              Prénom
+            </label>
+            <p class="font-['Atkinson_Hyperlegible'] text-[14px] text-white">
+              {{prenom}}
+            </p>
+          </div>
+          <div>
+            <label
+              class="block font-['Atkinson_Hyperlegible'] text-[12px] text-[#919191] mb-1"
+            >
+              Nom
+            </label>
+            <p class="font-['Atkinson_Hyperlegible'] text-[14px] text-white">
+              {{nom}}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Information -->
+      <div class="mb-8">
+        <h2
+          class="font-['Bebas'] text-[20px] leading-[0.758] font-normal tracking-[1px] text-[#44d62c] mb-4"
+        >
+          Informations de contact
+        </h2>
+        <div class="flex flex-col gap-4">
+          <div>
+            <label
+              class="block font-['Atkinson_Hyperlegible'] text-[12px] text-[#919191] mb-1"
+            >
+              Email
+            </label>
+            <p class="font-['Atkinson_Hyperlegible'] text-[14px] text-white">
+              {{email}}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="mb-6 border-t border-[#444]"></div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <button
+          class="flex-1 h-[50px] rounded-[5px] border-2 border-[#44d62c] bg-[#333333] font-['Bebas'] text-[16px] leading-[0.758] font-normal tracking-[2.4px] text-[#44d62c] transition-all duration-200 hover:bg-[#44d62c] hover:text-[#333333]"
+        >
+          Editer
+        </button>
+        <button
+          id="logout-button"
+          class="flex-1 h-[50px] rounded-[5px] border-2 border-[#666] bg-[#333333] font-['Bebas'] text-[16px] leading-[0.758] font-normal tracking-[2.4px] text-[#919191] transition-all duration-200 hover:border-[#919191] hover:text-white"
+        >
+          Deconnexion
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
