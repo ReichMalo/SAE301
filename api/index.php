@@ -10,6 +10,7 @@ require_once "src/Controller/LoginController.php";
 require_once "src/Controller/SignupController.php";
 require_once "src/Controller/UserController.php";
 require_once "src/Class/HttpRequest.php";
+require_once "src/Controller/CartController.php";
 
 
 /** IMPORTANT
@@ -41,7 +42,8 @@ $router = [
     "iamlogged" => new LoginController(),
     "getinfologgin" => new UserController(),
     "logout" => new LoginController(),
-    "patchprofile" => new UserController()
+    "patchprofile" => new UserController(),
+    "cart" => new CartController()
 ];
 
 // objet HttpRequest qui contient toutes les infos utiles sur la requêtes (voir class/HttpRequest.php)

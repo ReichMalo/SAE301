@@ -1,0 +1,57 @@
+<div
+  class="border border-[#44d62c] rounded-[5px] p-6 flex items-center justify-between gap-6 bg-[#0e0e0e] hover:bg-[#181818] transition-colors max-w-[700px] w-full"
+  data-product-id="{{id}}"
+>
+  <div class="flex-1 min-w-0">
+    <p
+      class="font-['Bebas'] text-[20px] tracking-[1px] text-[#44d62c] mb-2 truncate"
+    >
+      {{name}}
+    </p>
+    <p class="font-['Atkinson_Hyperlegible'] text-[15px] text-[#919191]">
+      {{prix}}€ l'unité
+    </p>
+  </div>
+
+  <div class="flex items-center gap-3 bg-[#181818] px-5 py-3 rounded-[5px]">
+    <button
+      class="qty-minus w-8 h-8 rounded border border-[#44d62c] flex items-center justify-center text-[#44d62c] hover:bg-[#44d62c] hover:text-[#0e0e0e] transition-all font-['Bebas'] text-[16px]"
+    >
+      −
+    </button>
+    <input
+      type="number"
+      id="qty-input-{{id}}"
+      class="qty-input w-12 bg-[#0e0e0e] border-0 text-center text-[#44d62c] font-['Bebas'] text-[15px]"
+      value="{{quantity}}"
+      min="1"
+      data-product-id="{{id}}"
+    />
+    <button
+      class="qty-plus w-8 h-8 rounded border border-[#44d62c] flex items-center justify-center text-[#44d62c] hover:bg-[#44d62c] hover:text-[#0e0e0e] transition-all font-['Bebas'] text-[16px]"
+    >
+      +
+    </button>
+  </div>
+
+  <div class="text-right flex flex-col gap-2">
+    <p class="font-['Bebas'] text-[18px] text-[#44d62c] subtotal-display">
+      {{subtotal}}€
+    </p>
+    <button
+      class="qty-validate px-4 py-2 rounded-[5px] border-2 border-[#44d62c] bg-[#44d62c] font-['Bebas'] text-[12px] tracking-[1px] text-[#0e0e0e] hover:bg-transparent hover:text-[#44d62c] transition-all"
+      data-product-id="{{id}}"
+    >
+      Valider
+    </button>
+  </div>
+
+  <div>
+    <button
+      class="remove-btn w-8 h-8 rounded border border-[#919191] flex items-center justify-center text-[#919191] hover:border-red-500 hover:text-red-500 transition-colors"
+      data-product-id="{{id}}"
+    >
+      ✕
+    </button>
+  </div>
+</div>

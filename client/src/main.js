@@ -7,6 +7,7 @@ import { CategoryFilterPage } from "./pages/categoryFilter/page.js";
 import { LoginPage } from "./pages/login/page.js";
 import { SignupPage } from "./pages/signup/page.js";
 import { ProfilePage } from "./pages/profile/page.js";
+import { CartPage } from "./pages/cart/page.js";
 import { loginData } from "./data/login.js";
 
 import { RootLayout } from "./layouts/root/layout.js";
@@ -46,6 +47,7 @@ router.addRoute("/login", LoginPageGuard);
 router.addRoute("/signup", SignupPageGuard);
 
 router.addRoute("/profile", ProfilePage);
+router.addRoute("/cart", CartPage);
 
 router.addRoute("*", The404Page);
 
