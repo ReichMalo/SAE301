@@ -40,7 +40,8 @@ $router = [
     "signup" => new SignupController(),
     "iamlogged" => new LoginController(),
     "getinfologgin" => new UserController(),
-    "logout" => new LoginController()
+    "logout" => new LoginController(),
+    "patchprofile" => new UserController()
 ];
 
 // objet HttpRequest qui contient toutes les infos utiles sur la requêtes (voir class/HttpRequest.php)

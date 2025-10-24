@@ -205,30 +205,6 @@ class Router {
     this.attachEventListeners(path);
   }
   
-  // Appliquer le layout au contenu
-  applyLayout(layoutFragment, content, isFragment) {
-    // Chercher l'élément <slot> dans le layout
-    const contentSlot = layoutFragment.querySelector('slot');
-    
-    if (contentSlot) {
-      // Insérer le contenu de la page dans le slot
-      if (isFragment) {
-        contentSlot.replaceWith(content);
-      } else {
-        // Créer un fragment temporaire pour le HTML string
-        const tempFragment = document.createElement('template');
-        tempFragment.innerHTML = content;
-        contentSlot.replaceWith(tempFragment.content);
-      }
-    } else {
-      console.warn('Layout does not contain a <slot> element. Content will not be inserted.');
-    }
-    
-    // Insérer le layout complet dans this.root
-    this.root.innerHTML = '';
-    this.root.appendChild(layoutFragment);
-  }
-  
   // Attacher les event listeners après le rendu
   attachEventListeners(path) {
     // Event listener pour le bouton de login

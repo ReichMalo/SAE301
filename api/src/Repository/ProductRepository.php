@@ -44,7 +44,7 @@ class ProductRepository extends EntityRepository {
         $p->getImage();
         $p->setDescription($answer->description);
 
-        $requete = $this->cnx->prepare("select * from gallery where product_id=:product_id ORDER BY OrderImage");
+        $requete = $this->cnx->prepare("select * from Gallery where product_id=:product_id ORDER BY OrderImage");
         $requete->bindParam(':product_id', $id);
         $requete->execute();
         $answer = $requete->fetch(PDO::FETCH_OBJ);
@@ -71,7 +71,7 @@ class ProductRepository extends EntityRepository {
             $p->setDescription($obj->description);
             
             // Récupère les images de la galerie pour ce produit
-            $requeteGallery = $this->cnx->prepare("select * from gallery where product_id=:product_id ORDER BY OrderImage");
+            $requeteGallery = $this->cnx->prepare("select * from Gallery where product_id=:product_id ORDER BY OrderImage");
             $requeteGallery->bindParam(':product_id', $obj->id);
             $requeteGallery->execute();
             $images = $requeteGallery->fetch(PDO::FETCH_OBJ);
@@ -120,7 +120,7 @@ class ProductRepository extends EntityRepository {
             $p->setDescription($obj->description);
             
             // Récupère les images de la galerie pour ce produit
-            $requeteGallery = $this->cnx->prepare("select * from gallery where product_id=:product_id ORDER BY OrderImage");
+            $requeteGallery = $this->cnx->prepare("select * from Gallery where product_id=:product_id ORDER BY OrderImage");
             $requeteGallery->bindParam(':product_id', $obj->id);
             $requeteGallery->execute();
             $images = $requeteGallery->fetch(PDO::FETCH_OBJ);

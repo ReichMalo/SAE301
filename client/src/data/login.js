@@ -1,4 +1,4 @@
-import {getRequestLogin, jsonpostRequest} from '../lib/api-request.js';
+import {getRequestLogin, jsonpostRequest, jsonpatchRequest} from '../lib/api-request.js';
 
 
 let loginData = {};
@@ -25,6 +25,11 @@ loginData.GetInfoLoggin = async function(){
 
 loginData.Loggout = async function(){
     let response = await getRequestLogin('logout?logout=true');
+    return response;
+}
+
+loginData.PatchProfile = async function(data){
+    let response = await jsonpatchRequest('patchprofile', JSON.stringify(data));
     return response;
 }
 

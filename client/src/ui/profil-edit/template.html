@@ -1,0 +1,83 @@
+<section class="flex w-screen items-center justify-center bg-black py-24">
+  <div class="w-full max-w-[500px] px-6">
+    <div class="rounded-[5px] border-2 border-[#44d62c] bg-[#333333] p-8">
+      <!-- Edit Profile Header -->
+      <h1
+        class="font-['Bebas'] text-[36px] leading-[0.758] font-normal tracking-[1.8px] text-[#44d62c] mb-8 text-center"
+      >
+        Modifier le profil
+      </h1>
+
+      <!-- Edit Profile Form -->
+      <form id="edit-profile-form" class="flex flex-col gap-6">
+        <!-- Prénom -->
+        <div class="flex flex-col gap-2">
+          <label
+            class="block font-['Atkinson_Hyperlegible'] text-[12px] text-[#919191] mb-1"
+          >
+            Prénom
+          </label>
+          <input
+            type="text"
+            name="prenom"
+            value="{{prenom}}"
+            class="rounded-[5px] border-2 border-[#444] bg-[#181818] px-4 py-2 font-['Atkinson_Hyperlegible'] text-[14px] text-white placeholder-[#666] focus:border-[#44d62c] focus:outline-none"
+            required
+          />
+        </div>
+
+        <!-- Nom -->
+        <div class="flex flex-col gap-2">
+          <label
+            class="block font-['Atkinson_Hyperlegible'] text-[12px] text-[#919191] mb-1"
+          >
+            Nom
+          </label>
+          <input
+            type="text"
+            name="nom"
+            value="{{nom}}"
+            class="rounded-[5px] border-2 border-[#444] bg-[#181818] px-4 py-2 font-['Atkinson_Hyperlegible'] text-[14px] text-white placeholder-[#666] focus:border-[#44d62c] focus:outline-none"
+            required
+          />
+        </div>
+
+        <!-- Email -->
+        <div class="flex flex-col gap-2">
+          <label
+            class="block font-['Atkinson_Hyperlegible'] text-[12px] text-[#919191] mb-1"
+          >
+            Email
+          </label>
+          <input
+            type="email"
+            name="email"
+            value="{{email}}"
+            class="rounded-[5px] border-2 border-[#444] bg-[#181818] px-4 py-2 font-['Atkinson_Hyperlegible'] text-[14px] text-white placeholder-[#666] focus:border-[#44d62c] focus:outline-none"
+            required
+          />
+        </div>
+
+        <!-- Divider -->
+        <div class="border-t border-[#444]"></div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <button
+            type="submit"
+            class="flex-1 h-[50px] rounded-[5px] border-2 border-[#44d62c] bg-[#333333] font-['Bebas'] text-[16px] leading-[0.758] font-normal tracking-[2.4px] text-[#44d62c] transition-all duration-200 hover:bg-[#44d62c] hover:text-[#333333]"
+          >
+            Enregistrer
+          </button>
+          <button
+            type="button"
+            id="cancel-edit-button"
+            class="flex-1 h-[50px] rounded-[5px] border-2 border-[#666] bg-[#333333] font-['Bebas'] text-[16px] leading-[0.758] font-normal tracking-[2.4px] text-[#919191] transition-all duration-200 hover:border-[#919191] hover:text-white"
+          >
+            Annuler
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

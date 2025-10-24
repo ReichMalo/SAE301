@@ -34,7 +34,14 @@ class UserRepository extends EntityRepository {
     }
 
     public function update($user): bool{
-        return false;
+        $requete = $this->cnx->prepare("UPDATE Utilisateur SET nom = :nom, prenom = :prenom, email = :email WHERE id = :id");
+        
+        $requete->bindValue(':id', $user->getId(), PDO::PARAM_INT);
+        $requete->bindValue(':nom', $user->getLastname(), PDO::PARAM_STR);
+        $requete->bindValue(':prenom', $user->getFirstname(), PDO::PARAM_STR);
+        $requete->bindValue(':email', $user->getEmail(), PDO::PARAM_STR);
+
+        return $requete->execute();
     }
 
     public function save($user): bool{

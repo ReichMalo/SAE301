@@ -5,12 +5,25 @@
       <div class="mb-8 flex flex-col items-center gap-4">
         <div
           class="h-[120px] w-[120px] rounded-full border-4 border-[#44d62c] bg-[#181818] flex items-center justify-center overflow-hidden"
+          id="avatar-container"
         >
           <img
             src="{{avatar}}"
             alt="Avatar"
-            class="h-full w-full object-cover"
+            class="h-full w-full object-cover hidden"
+            id="avatar-img"
+            onerror="this.style.display='none'; document.getElementById('avatar-fallback').style.display='flex';"
           />
+          <svg
+            id="avatar-fallback"
+            class="w-16 h-16 text-[#44d62c]"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
+            />
+          </svg>
         </div>
         <div class="text-center">
           <h1
@@ -85,6 +98,7 @@
       <!-- Action Buttons -->
       <div class="flex flex-col gap-3 sm:flex-row">
         <button
+          data-edit
           class="flex-1 h-[50px] rounded-[5px] border-2 border-[#44d62c] bg-[#333333] font-['Bebas'] text-[16px] leading-[0.758] font-normal tracking-[2.4px] text-[#44d62c] transition-all duration-200 hover:bg-[#44d62c] hover:text-[#333333]"
         >
           Editer
